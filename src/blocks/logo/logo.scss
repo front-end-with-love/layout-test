@@ -1,0 +1,39 @@
+@use '../../static/sass/modules/variables/index' as *;
+
+.logo {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  font: 800 2.2rem/1.2 $font-family-logo;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  @include breakpoint($bp-md) {
+    font-size: 2.9rem;
+  }
+
+  will-change: opacity;
+  transition: opacity 0.22s ease-in-out;
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  &:focus-visible {
+    outline: 0.2rem solid $color-accent;
+    outline-offset: 0.2rem;
+  }
+
+  .logo__text {
+    &--white {
+      color: $color-white;
+    }
+
+    &--blue {
+      color: $color-accent-logo;
+    }
+  }
+}
+
+

@@ -1,0 +1,61 @@
+@use "./modules/variables/index" as *;
+
+html {
+  -webkit-font-smoothing: antialiased;
+
+  // Desktop/tablet fluid root, capped on very wide viewports.
+  font-size: clamp(
+    8px,
+    calc(min(100vw, #{$layout-fluid-cap}) / #{$layout-fluid-ref} * 10px),
+    calc(#{$layout-fluid-cap} / #{$layout-fluid-ref} * 10px)
+  );
+
+  // Phones: keep text readable; with body at 0.875rem this guarantees >=13px.
+  @media (width <= 767.98px) {
+    font-size: max(10px, calc(min(100vw, #{$layout-fluid-cap}) / #{$layout-fluid-ref} * 8.5px));
+  }
+}
+
+body {
+  font: 400 0.875rem / 1.5 $font-family-primary;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: none;
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+}
+
+// Headings and paragraphs
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  padding: 0;
+}
+
+p {
+  margin: 0;
+  padding: 0;
+
+  b {
+    font-weight: bold;
+  }
+
+  i {
+    font-style: italic;
+  }
+}
+
+// Lists
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+
+  li {
+    margin: 0;
+    padding: 0;
+  }
+}

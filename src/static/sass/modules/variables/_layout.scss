@@ -1,0 +1,11 @@
+// Figma main frame uses a 1170px content grid on a 1920px artboard.
+$layout-max-width: 1210px;
+
+// Fluid `rem` root: scale as at 1920px, but cap effective viewport width (no runaway growth on 4K+).
+$layout-fluid-ref: 1920px;
+$layout-fluid-cap: 2560px;
+
+// First-paint page entrance (`.layout`)
+$layout-page-appear-duration: 520ms;
+$layout-page-appear-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+$layout-page-appear-translate: 12px;

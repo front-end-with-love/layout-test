@@ -1,0 +1,10 @@
+@use '../../static/sass/modules/variables/index' as *;
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  animation: layout-page-appear $layout-page-appear-duration $layout-page-appear-easing
+    both;
+}

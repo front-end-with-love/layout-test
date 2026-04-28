@@ -1,0 +1,652 @@
+@use "sass:color";
+@use "sass:meta";
+@use "../../static/sass/modules/variables/index" as *;
+@include meta.load-css("nice-select2/dist/css/nice-select2.css");
+
+.placing-an-order {
+  position: relative;
+  padding: 5rem 0 6rem;
+
+  @include breakpoint($bp-md) {
+    padding: 8rem 0 10rem;
+  }
+
+  @include breakpoint($bp-xl) {
+    padding: 12rem 0 15rem;
+  }
+
+  &__container {
+    position: relative;
+    width: 100%;
+    max-width: $layout-max-width;
+    margin: 0 auto;
+    padding: 0 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+
+    @include breakpoint($bp-md) {
+      padding: 0 2rem;
+      gap: 6rem;
+    }
+
+    @include breakpoint($bp-xl) {
+      gap: 8rem;
+    }
+  }
+
+  // &__row {}
+
+  &__text-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    opacity: 0;
+    transform: translate3d(0, 1.2rem, 0);
+    will-change: opacity, transform;
+    transition:
+      opacity 0.5s ease-out,
+      transform 0.5s ease-out;
+  }
+
+  &__title {
+    font: 900 2.4rem/1.2 $font-family-primary;
+    text-transform: uppercase;
+    text-align: center;
+
+    @include breakpoint($bp-md) {
+      font-size: 3rem;
+    }
+
+    @include breakpoint($bp-xl) {
+      font-size: 3.8rem;
+    }
+  }
+
+  &__title-text {
+    &--white {
+      color: $color-white;
+    }
+
+    &--blue {
+      color: $color-accent-alt;
+    }
+  }
+
+  &__descr {
+    font: 400 1.5rem/1.35 $font-family-primary;
+    color: $color-text-muted;
+    text-align: center;
+    padding: 0 0.4rem;
+
+    @include breakpoint($bp-md) {
+      font: 400 1.8rem/1.2 $font-family-primary;
+      padding: 0;
+    }
+  }
+
+  &__pipeline {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 116.5rem;
+    opacity: 0;
+    transform: translate3d(0, 1.2rem, 0);
+    will-change: opacity, transform;
+    transition:
+      opacity 0.5s ease-out,
+      transform 0.5s ease-out;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2.4rem;
+
+    @include breakpoint($bp-lg) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 3rem;
+    }
+  }
+
+  &__pipeline-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2rem;
+    width: 100%;
+    max-width: 24rem;
+    opacity: 0;
+    transform: translate3d(0, 1.2rem, 0);
+    will-change: opacity, transform;
+    transition:
+      opacity 0.5s ease-out,
+      transform 0.5s ease-out;
+
+    @include breakpoint($bp-lg) {
+      width: 20.9rem;
+      max-width: none;
+    }
+  }
+
+  &__pipeline-item-circle {
+    width: 10rem;
+    height: 10rem;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $color-accent-alt;
+    border: 0.4rem solid $color-accent-dark;
+    position: relative;
+
+    &::after {
+      content: "";
+      display: none;
+      width: 11rem;
+      height: 0.6rem;
+      position: absolute;
+      right: -1.8rem;
+      top: 50%;
+      transform: translate3d(100%, -50%, 0);
+      background-image: url("/img/placing-an-order/icon-line-dotted.svg");
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: contain;
+
+      @include breakpoint($bp-lg) {
+        display: block;
+      }
+    }
+
+    .placing-an-order__pipeline-item:last-child & {
+      &::after {
+        display: none;
+      }
+    }
+  }
+
+  &__pipeline-item-circle-icon {
+    width: 5.5rem;
+    height: 5.5rem;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  &__pipeline-item-text {
+    font: 400 1.6rem/1.2 $font-family-primary;
+    color: $color-white;
+    text-align: center;
+    width: 100%;
+    max-width: 19rem;
+  }
+
+  &__pipeline-item-line {
+    width: 11rem;
+    height: 0.6rem;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  &__form {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 117.2rem;
+    opacity: 0;
+    transform: translate3d(0, 1.2rem, 0);
+    will-change: opacity, transform;
+    transition:
+      opacity 0.5s ease-out,
+      transform 0.5s ease-out;
+  }
+
+  &__form-row {
+    &--fields {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+
+      @include breakpoint($bp-lg) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 3rem;
+      }
+    }
+
+    &--progress {
+      display: flex;
+      flex-flow: column nowrap;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 2rem;
+      margin-top: 2rem;
+
+      @include breakpoint($bp-lg) {
+        flex-flow: row wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 2.6rem;
+        margin-top: 3rem;
+      }
+    }
+
+    &--actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 4rem;
+    }
+
+    .btn {
+      width: 100%;
+      max-width: 37rem;
+      padding-top: 1.65rem;
+      padding-bottom: 1.65rem;
+    }
+  }
+
+  &__field {
+    min-width: 0;
+  }
+
+  &__select-wrap {
+    position: relative;
+    z-index: 2;
+
+    // Native <select> stays for a11y/forms; visually hidden because NiceSelect renders the UI.
+    select.placing-an-order__select {
+      position: absolute;
+      width: 0.1rem;
+      height: 0.1rem;
+      padding: 0;
+      margin: -0.1rem;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+      white-space: nowrap;
+    }
+  }
+
+  $pao-select-border: $color-surface-footer;
+  $pao-select-header-bg: color.mix($color-surface-dark, $color-surface-footer, 55%);
+  $pao-select-list-bg: color.mix($color-surface-dark, $color-black, 82%);
+
+  .nice-select.placing-an-order__select {
+    display: block;
+    width: 100%;
+    height: 4.8rem;
+    margin: 0;
+    padding: 0 4rem 0 1.1rem;
+    border: 0.1rem solid $pao-select-border;
+    border-radius: 0.3rem;
+    background: $pao-select-header-bg;
+    color: $color-white-85;
+    font: 400 1.8rem/1.2 $font-family-primary;
+    line-height: 4.6rem;
+    will-change: border-color, border-radius;
+    transition:
+      border-color 0.15s ease,
+      border-radius 0.15s ease;
+
+    &:hover {
+      border-color: $pao-select-border;
+    }
+
+    &:active,
+    &:focus,
+    &:focus-within,
+    &.open {
+      border-color: $pao-select-border;
+      box-shadow: none;
+    }
+
+    &.open {
+      z-index: 30;
+      border-bottom: 0.1rem solid $pao-select-border;
+      border-radius: 0.3rem 0.3rem 0 0;
+    }
+
+    &::after {
+      right: 1.6rem;
+      width: 0.891rem;
+      height: 0.891rem;
+      margin-top: -0.5rem;
+      border-width: 0 0.1rem 0.1rem 0;
+      border-color: $color-white;
+    }
+
+    &.open::after {
+      margin-top: -0.5rem;
+    }
+
+    .current {
+      display: block;
+      overflow: hidden;
+      font: 400 1.8rem/1 $font-family-primary;
+      color: $color-white;
+      padding: 1.34rem 0;
+    }
+
+    .nice-select-dropdown {
+      left: 0;
+      width: 100%;
+      margin-top: 0;
+      max-height: 20rem;
+      padding: 0;
+      border: none;
+      border-right: 0.3rem solid transparent;
+      outline: 0.1rem solid $pao-select-border;
+      border-top: 0.1rem solid $pao-select-border;
+      border-radius: 0 0 0.3rem 0.3rem;
+      background: $pao-select-list-bg;
+      box-shadow: none;
+      transform: scale(1) translateY(0);
+
+      &::-webkit-scrollbar {
+        width: 0.7rem;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: $color-surface-footer;
+        border-radius: 0.3rem;
+        margin: 0.2rem 0.3rem 0.2rem 0;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: $color-accent-alt;
+        border-radius: 0.3rem;
+
+        &:hover {
+          background: $color-accent;
+        }
+      }
+    }
+
+    .list {
+      max-height: none;
+      padding: 0.4rem 0;
+
+      .option[data-value=""] {
+        display: none !important;
+      }
+    }
+
+    .option {
+      min-height: 0;
+      padding: 0.7rem 1.2rem 0.7rem 1.1rem;
+      color: $color-text-muted-alt;
+      font: 400 1.8rem/1.3 $font-family-primary;
+      font-weight: 400;
+      background: transparent;
+      border-radius: 0;
+
+      &:hover,
+      &.focus {
+        color: $color-accent-alt;
+        background: transparent;
+      }
+
+      &.selected {
+        color: $color-accent-alt;
+        background: transparent;
+        font-weight: 400;
+      }
+
+      &.selected:hover,
+      &.selected.focus {
+        color: $color-accent-alt;
+      }
+    }
+  }
+
+  /* stylelint-disable no-descending-specificity -- error state repeats .nice-select rules at higher specificity */
+  &__field--error {
+    .input-text {
+      border-color: $color-form-error;
+
+      &:hover,
+      &:active,
+      &:focus {
+        border-color: $color-form-error;
+      }
+    }
+
+    .nice-select.placing-an-order__select {
+      border-color: $color-form-error;
+
+      &:hover,
+      &:active,
+      &:focus,
+      &:focus-within,
+      &.open {
+        border-color: $color-form-error;
+      }
+
+      &.open {
+        border-bottom-color: $color-form-error;
+      }
+
+      .nice-select-dropdown {
+        outline-color: $color-form-error;
+        border-top-color: $color-form-error;
+      }
+    }
+  }
+
+  /* stylelint-enable no-descending-specificity */
+
+  &__progress {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: space-between;
+    gap: 0.4rem;
+    flex: 1 1 auto;
+    min-width: 0;
+
+    --range-progress: 75%;
+
+    @include breakpoint($bp-lg) {
+      flex: 1 1 48rem;
+    }
+  }
+
+  &__progress-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  &__progress-caption {
+    font: 400 1.8rem/1.2 $font-family-primary;
+    color: $color-white;
+  }
+
+  &__progress-value {
+    flex-shrink: 0;
+    font: 600 1.8rem/1.2 $font-family-primary;
+    color: $color-white-85;
+  }
+
+  &__range {
+    width: 100%;
+    height: 3.7rem;
+    margin: 0;
+    appearance: none;
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+
+    &::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 0.6rem;
+      background: $color-white-70;
+      border: 0.1rem solid $color-white;
+      border-radius: 0.3rem;
+    }
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      width: 2.4rem;
+      height: 2.4rem;
+      border: 0.3rem solid $color-accent-dark;
+      border-radius: 50%;
+      background: $color-accent;
+      transform: translateY(-0.99rem);
+    }
+
+    &::-moz-range-track {
+      height: 0.6rem;
+      border: 0.1rem solid $color-white;
+      border-radius: 0.3rem;
+      background: $color-white-70;
+    }
+
+    &::-moz-range-thumb {
+      width: 2.4rem;
+      height: 2.4rem;
+      border: 0.2rem solid $color-accent-alt;
+      border-radius: 50%;
+      background: $color-accent;
+      box-shadow: 0 0 0 0.9rem rgb(67 171 240 / 45%);
+    }
+
+    &:focus-visible {
+      outline: 0.2rem solid $color-white;
+      outline-offset: 0.3rem;
+    }
+  }
+
+  &__file {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1 1 auto;
+    max-width: 100%;
+    min-width: 0;
+
+    @include breakpoint($bp-lg) {
+      flex: 0 0 37rem;
+    }
+  }
+
+  &__file-name {
+    display: none;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: 600 1.5rem/1.2 $font-family-primary;
+    color: $color-white-85;
+  }
+
+  &__file--attached &__file-name {
+    display: block;
+  }
+
+  &__file-text {
+    font: 600 1.5rem/1.2 $font-family-primary;
+    color: $color-surface-dark;
+    text-transform: uppercase;
+  }
+
+  &__file--attached &__file-text {
+    display: none;
+  }
+
+  &__file-input {
+    position: absolute;
+    width: 0.1rem;
+    height: 0.1rem;
+    padding: 0;
+    margin: -0.1rem;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  &__file-label {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    min-width: 0;
+    min-height: 4.8rem;
+    padding: 0.8rem 1.6rem;
+    border: 0.1rem solid $color-accent-alt;
+    border-radius: 0.3rem;
+    background: $color-white;
+    color: $color-surface-dark;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  &__file--attached &__file-label {
+    flex: 0 0 4.8rem;
+    width: 4.8rem;
+    min-width: 4.8rem;
+    height: 4.8rem;
+    min-height: 4.8rem;
+    padding: 0;
+    gap: 0;
+  }
+
+  &__file-input:focus ~ &__file-label {
+    outline: 0.2rem solid $color-accent-alt;
+    outline-offset: 0.2rem;
+  }
+
+  &__file-icon {
+    width: 1.714rem;
+    height: 2rem;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  &__bg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    object-position: center;
+    z-index: -1;
+  }
+
+  &--animated {
+    .placing-an-order__text-wrapper,
+    .placing-an-order__pipeline,
+    .placing-an-order__pipeline-item,
+    .placing-an-order__form {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .placing-an-order__text-wrapper {
+      transition-delay: 80ms;
+    }
+
+    .placing-an-order__pipeline {
+      transition-delay: 150ms;
+    }
+
+    .placing-an-order__form {
+      transition-delay: 240ms;
+    }
+
+    .placing-an-order__pipeline-item {
+      @for $item-index from 1 through 30 {
+        &:nth-child(#{$item-index}) {
+          transition-delay: #{190 + ($item-index - 1) * 40}ms;
+        }
+      }
+    }
+  }
+}

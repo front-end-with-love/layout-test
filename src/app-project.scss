@@ -1,0 +1,21 @@
+@charset "UTF-8";
+
+// Variables
+@use 'static/sass/modules/variables/index' as *;
+
+// Base styles
+@use 'static/sass/normalize';
+@use 'static/sass/fonts';
+@use 'static/sass/global';
+@use 'static/sass/typo';
+@use 'static/sass/form';
+
+// Blocks
+@use 'blocks/layout/layout';
+@use 'blocks/logo/logo';
+@use 'blocks/btn/btn';
+@use 'blocks/input-text/input-text';
+@use 'blocks/header/header';
+@use 'blocks/cover/cover';
+@use 'blocks/placing-an-order/placing-an-order';
+@use 'blocks/footer/footer';

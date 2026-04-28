@@ -1,0 +1,10 @@
+// Mobile-first: base styles start at 320px, then scale with min-width breakpoints.
+// `xl` is aligned to `$layout-max-width` (1170px) plus side gutters.
+// Usage: `@include breakpoint($bp-md) { ... }`.
+
+$bp-xs: 400px; // Large phones; first step after narrow single-column layouts.
+$bp-sm: 576px; // Phablets and compact two-column layouts.
+$bp-md: 768px; // Tablets; typical point where header switches to a row.
+$bp-lg: 1024px; // Small desktop screens.
+$bp-xl: 1200px; // Full desktop content width (~1170px + gutters).
+$bp-2xl: 1440px; // Wide desktop screens.

@@ -1,0 +1,104 @@
+@use "../../static/sass/modules/variables/index" as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 20;
+  background: $color-header-bg;
+  padding: 1.4rem 0;
+
+  @include breakpoint($bp-md) {
+    padding: 3.35rem 0 3.17rem;
+  }
+
+  opacity: 0;
+  transform: translate3d(0, -100%, 0);
+  will-change: opacity, transform;
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
+
+  &--animated {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  &__container {
+    position: relative;
+    width: 100%;
+    max-width: $layout-max-width;
+    margin: 0 auto;
+    padding: 0 1.6rem;
+
+    @include breakpoint($bp-sm) {
+      padding: 0 2rem;
+    }
+  }
+
+  // Phones (~320–430px dominant per analytics): logo first, nav full width below. Row layout from tablet ($bp-md).
+  &__row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.2rem;
+
+    @include breakpoint($bp-md) {
+      flex-flow: row nowrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+  }
+
+  &__col {
+    width: 100%;
+    min-width: 0;
+
+    @include breakpoint($bp-md) {
+      width: auto;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.8rem 1.2rem;
+    max-width: 100%;
+
+    @include breakpoint($bp-md) {
+      flex-wrap: nowrap;
+      justify-content: flex-end;
+      gap: 6rem;
+    }
+  }
+
+  &__nav-item {
+    color: $color-white;
+    font: 600 1.1rem/1.2 $font-family-primary;
+    text-transform: uppercase;
+    text-decoration: none;
+    will-change: color;
+    transition: color 0.22s ease-in-out;
+
+    @include breakpoint($bp-md) {
+      font-size: 1.3rem;
+    }
+
+    &:hover {
+      color: $color-accent;
+    }
+
+    &:focus-visible {
+      outline: 0.2rem solid $color-accent;
+      outline-offset: 0.2rem;
+    }
+
+    &--active {
+      color: $color-accent;
+    }
+  }
+}

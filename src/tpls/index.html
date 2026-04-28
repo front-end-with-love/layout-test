@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Layout Test</title>
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <!-- Locks zoom on mobile (layout test); trade-off: users cannot pinch-zoom the page. -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="skype-toolbar" content="skype-toolbar-parser-compatible" />
+    <link rel="stylesheet" href="./css/app-project.css" />
+    <!-- <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" /> -->
+  </head>
+  <body>
+    <div class="layout">
+      @@include('../blocks/header/header.html') @@include('../blocks/cover/cover.html')
+      @@include('../blocks/placing-an-order/placing-an-order.html')
+      @@include('../blocks/footer/footer.html')
+    </div>
+    <script src="./js/app-project-base.js" defer></script>
+    <script src="./js/app-project-run.js" defer></script>
+  </body>
+</html>

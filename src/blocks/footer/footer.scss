@@ -1,0 +1,150 @@
+@use "../../static/sass/modules/variables/index" as *;
+
+.footer {
+  padding: 2.4rem 0;
+  background: $color-surface-footer;
+  margin: auto 0 0;
+
+  @include breakpoint($bp-md) {
+    padding: 3rem 0;
+  }
+
+  &__container {
+    position: relative;
+    width: 100%;
+    max-width: $layout-max-width;
+    margin: 0 auto;
+    padding: 0 1.6rem;
+
+    @include breakpoint($bp-md) {
+      padding: 0 3rem;
+    }
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.4rem;
+
+    @include breakpoint($bp-md) {
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+  }
+
+  &__col {
+    position: relative;
+
+    &::before {
+      content: "";
+      display: none;
+      position: absolute;
+      top: 50%;
+      right: 0;
+      width: 0.1rem;
+      height: 1.8rem;
+      background: $color-text-muted-alt;
+      transform: translateY(-50%);
+
+      @include breakpoint($bp-md) {
+        display: block;
+      }
+    }
+
+    &:last-child {
+      &::before {
+        display: none;
+      }
+    }
+
+    &--left {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      @include breakpoint($bp-md) {
+        justify-content: flex-start;
+      }
+    }
+
+    &--center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+
+      @include breakpoint($bp-md) {
+        gap: 3.8rem;
+      }
+    }
+
+    &--right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+
+      @include breakpoint($bp-md) {
+        justify-content: flex-end;
+        gap: 3.8rem;
+      }
+    }
+  }
+
+  &__text {
+    font: 400 1.3rem/1.2 $font-family-primary;
+    color: $color-white;
+  }
+
+  &__payment-system {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &__payment-system-icon {
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  &__payment-system-text {
+    font: 400 1.3rem/1.2 $font-family-primary;
+    color: $color-text-muted-alt;
+  }
+
+  &__link {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+  }
+
+  &__link-icon {
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  &__link-text {
+    font: 400 1.3rem/1.2 $font-family-primary;
+    color: $color-white;
+
+    .footer__link:hover & {
+      color: $color-accent-alt;
+      will-change: color;
+      transition: color 0.22s ease-in-out;
+    }
+
+    .footer__link:focus-visible & {
+      outline: 0.2rem solid $color-accent-alt;
+      outline-offset: 0.2rem;
+    }
+  }
+}

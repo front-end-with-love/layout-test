@@ -1,0 +1,203 @@
+@use "../../static/sass/modules/variables/index" as *;
+
+.cover {
+  position: relative;
+  padding: 12rem 0 6rem;
+
+  @include breakpoint($bp-md) {
+    padding: 12rem 0 10rem;
+  }
+
+  @include breakpoint($bp-xl) {
+    padding: 20.3rem 0 20.2rem;
+  }
+
+  &__title,
+  &__text-wrapper,
+  &__btn-wrapper,
+  &__list-item {
+    opacity: 0;
+    transform: translate3d(0, 1.2rem, 0);
+    will-change: opacity, transform;
+    transition:
+      opacity 0.5s ease-out,
+      transform 0.5s ease-out;
+  }
+
+  &__container {
+    position: relative;
+    width: 100%;
+    max-width: $layout-max-width;
+    margin: 0 auto;
+    padding: 0 1.6rem;
+
+    @include breakpoint($bp-sm) {
+      padding: 0 2rem;
+    }
+  }
+
+  &__row {
+    width: 100%;
+    max-width: 78rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 3.2rem;
+
+    @include breakpoint($bp-md) {
+      gap: 5rem;
+    }
+
+    @include breakpoint($bp-xl) {
+      gap: 8rem;
+    }
+  }
+
+  &__title {
+    letter-spacing: 0;
+    text-transform: uppercase;
+    font: 700 3rem/1.2 $font-family-primary;
+
+    // Fixed px on very small widths so the hero title does not track the global fluid rem too large.
+    @media (width < 480px) {
+      font-size: 18px;
+    }
+
+    @include breakpoint($bp-md) {
+      font-size: 3.8rem;
+    }
+
+    @include breakpoint($bp-xl) {
+      font-size: 4.8rem;
+    }
+  }
+
+  &__title-text {
+    &--blue {
+      color: $color-accent-alt;
+    }
+
+    &--black {
+      color: $color-black;
+    }
+  }
+
+  &__text-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  &__text {
+    font: 700 1.6rem/1.3 $font-family-primary;
+    color: $color-black;
+
+    @include breakpoint($bp-md) {
+      font: 700 2rem/1.2 $font-family-primary;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  &__list-item {
+    position: relative;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.1rem;
+  }
+
+  &__list-item-icon {
+    width: 2.5rem;
+    height: 2.2rem;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  &__list-item-text {
+    font: 400 1.6rem/1.3 $font-family-primary;
+    color: $color-black;
+
+    @include breakpoint($bp-md) {
+      font: 400 2rem/1.2 $font-family-primary;
+    }
+  }
+
+  &__btn-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 1.6rem;
+    width: 100%;
+
+    @include breakpoint($bp-sm) {
+      flex-direction: row;
+      align-items: center;
+      gap: 2rem;
+      width: auto;
+    }
+
+    @include breakpoint($bp-xl) {
+      gap: 3rem;
+    }
+
+    .btn {
+      width: 100%;
+      justify-content: center;
+
+      @include breakpoint($bp-sm) {
+        width: auto;
+      }
+    }
+  }
+
+  &__bg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    object-position: center;
+    z-index: -1;
+  }
+
+  &--animated {
+    .cover__title,
+    .cover__text-wrapper,
+    .cover__btn-wrapper,
+    .cover__list-item {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .cover__title {
+      transition-delay: 0ms;
+    }
+
+    .cover__text-wrapper {
+      transition-delay: 80ms;
+    }
+
+    .cover__btn-wrapper {
+      transition-delay: 160ms;
+    }
+
+    .cover__list-item {
+      @for $item-index from 1 through 30 {
+        &:nth-child(#{$item-index}) {
+          transition-delay: #{130 + ($item-index - 1) * 50}ms;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+@use '../../static/sass/modules/variables/index' as *;
+@use '../../static/sass/modules/mixins' as *;
+
+.input-text {
+  appearance: none;
+  user-select: none;
+  border-radius: 0.3rem;
+  background: $color-white-85;
+  padding: 1.19rem 3.6rem 1.21rem 1rem;
+  letter-spacing: 0;
+  color: $color-black;
+  border: 0.1rem solid $color-white;
+  text-align: left;
+  text-decoration: none;
+  text-transform: none;
+  width: 100%;
+  outline: none;
+  margin: 0;
+  display: block;
+  font-style: normal;
+  font-size: 1.8rem;
+  line-height: 1 !important;
+  font-weight: 400;
+  text-decoration: none;
+  text-transform: none;
+  will-change: color, background-color, border-color;
+  transition:
+    color 0.22s ease-in-out,
+    background-color 0.23s ease-in-out,
+    border-color 0.22s ease-in-out;
+  @include placeholder {
+    color: $color-surface-dark;
+  }
+
+  &:hover {
+    border-color: $color-accent-alt;
+  }
+
+  &:active,
+  &:focus {
+    color: $color-white;
+    background-color: $color-surface-footer-85;
+    border-color: $color-surface-footer-85;
+  }
+}

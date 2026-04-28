@@ -1,0 +1,14 @@
+{
+  "extends": ["stylelint-config-standard-scss"],
+  "rules": {
+    "scss/at-rule-no-unknown": [
+      true,
+      {
+        "ignoreAtRules": ["use", "forward", "include", "mixin", "function", "return", "if", "else", "each", "warn"]
+      }
+    ],
+    "selector-class-pattern": null,
+    "custom-property-pattern": null
+  },
+  "ignoreFiles": ["build-local/**", "build-dev/**", "node_modules/**"]
+}
